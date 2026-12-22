@@ -8,8 +8,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE,
 fs.mkdirSync(OUT, { recursive: true });
 const icon = n => ({ n, q: `scene=icon&name=${n}`, w: 320, h: 320, cut: 1, out: 200 });
 const JOBS = [
-  { n: 'hero', q: 'scene=hero', w: 1600, h: 1000, out: 1280, qual: 52 },
-  { n: 'hero-sp', q: 'scene=hero', w: 900, h: 1150, out: 780, qual: 60 },
+  { n: 'hero', q: 'scene=hero', w: 1600, h: 1000, cut: 1, flat: '#fbf4e4', out: 1280, qual: 52 },
+  { n: 'hero-sp', q: 'scene=hero', w: 900, h: 1150, cut: 1, flat: '#fbf4e4', out: 780, qual: 60 },
   { n: 'bunting', q: 'scene=bunting', w: 1600, h: 150, cut: 1, out: 1600 },
   { n: 'train', q: 'scene=train', w: 1700, h: 400, cut: 1, out: 1400 },
   { n: 'hill', q: 'scene=hill', w: 1600, h: 400, cut: 1, out: 1600 },
@@ -28,7 +28,9 @@ for (const j of JOBS.filter(j => !want.length || want.includes(j.n))) {
   await browser.close();
   const png = Buffer.from(url.split(',')[1], 'base64');
   const f = path.join(OUT, `${j.n}.webp`);
-  const info = await sharp(png).resize({ width: j.out }).webp({ quality: j.qual || 80, alphaQuality: 90, effort: 6 }).toFile(f);
+  let img = sharp(png);
+  if (j.flat) img = sharp(await img.flatten({ background: j.flat }).toBuffer());   // まわりをページの紙の色でうめる（透明より軽い）
+  const info = await img.resize({ width: j.out }).webp({ quality: j.qual || 80, alphaQuality: 90, effort: 6 }).toFile(f);
   console.log(j.n, `${info.width}x${info.height}`, Math.round(info.size / 1024) + 'KB');
   if (process.env.PNG) fs.writeFileSync(path.join(process.env.PNG, `${j.n}.png`), png);
 }

@@ -44,11 +44,15 @@ export function frame(comp, t) {
   clear(BG); G.forEach(clearGroup);
   comp.paperCam(CAM.x, CAM.y, 1); comp.begin(PAPER);
   // 空のうすい水色、虹、地面の丘、園舎へ続く道
-  fill(BG, [[0, 0], [W, 0], [W, L.sky], [0, L.sky]], F('#d9eef8', 10, { p: .38, gap: 18, w: 22, boil: 0, ang: .2 }));
+  // 空：四角にせず、ふちのふわっとした形にぬる（まわりはページの紙が見える）
+  const sky = []; for (let k = 0; k < 28; k++) { const a = Math.PI + k / 27 * Math.PI, wob = 1 + .035 * Math.sin(k * 2.7); sky.push([W / 2 + Math.cos(a) * W * .47 * wob, L.sky + 30 + Math.sin(a) * (L.sky - 14) * wob]); }
+  fill(BG, smooth(sky, 4), F('#d9eef8', 10, { p: .42, gap: 16, w: 22, boil: 0, ang: .2 }));
   E.rainbow(BG, ...L.rb);
-  fill(BG, smooth([...L.hill, [W + 60, H + 40], [-60, H + 40]], 6), F(P.green, 20, { p: .55, gap: 14, w: 20, boil: 0, ang: .15, cross: true }));
+  // 丘：はしを丸めた島の形（下もふちを残す）
+  const hill = L.hill.map(([x, y], i, a) => [Math.min(W - 30, Math.max(30, x)), y + (i === 0 || i === a.length - 1 ? 30 : 0)]);
+  fill(BG, smooth([...hill, [W - 16, H * .9], [W - 60, H - 14], [W * .7, H - 4], [W * .3, H - 10], [60, H - 16], [16, H * .9]], 6), F(P.green, 20, { p: .55, gap: 14, w: 20, boil: 0, ang: .15, cross: true }));
   const [px, py, pm, pb, pmy] = L.path;
-  fill(BG, smooth([[px - 60, py], [px + 60, py], [px + pm, pmy], [px + pb, H + 40], [px - pb, H + 40], [px - pm, pmy]], 5), F('#f6dfa6', 30, { p: .7, gap: 13, w: 18, boil: 0, ang: .5 }));
+  fill(BG, smooth([[px - 60, py], [px + 60, py], [px + pm, pmy], [px + pb * .9, H - 14], [px - pb * .9, H - 14], [px - pm, pmy]], 5), F('#f6dfa6', 30, { p: .7, gap: 13, w: 18, boil: 0, ang: .5 }));
   comp.crayon(BG.c);
   // 奥：太陽・雲・木・園舎
   E.sun(G[0], ...L.sun); L.clouds.forEach(([x, y, s], i) => E.cloud(G[0], x, y, s, 80 + i * 4));
