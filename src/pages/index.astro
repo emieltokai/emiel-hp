@@ -206,6 +206,11 @@ const jsonLd = {
 
 <!-- ========== 選ばれる6つの理由 ========== -->
 <section id="features" class="band bg-paper">
+  <img class="deco slow" src="/image/art/balloons.webp" alt="" width="200" height="200" style="width:86px;left:3%;top:40px" />
+  <img class="deco" src="/image/art/star.webp" alt="" width="200" height="200" style="width:44px;right:6%;top:60px" />
+  <img class="deco drift" src="/image/art/cloud.webp" alt="" width="200" height="200" style="width:110px;right:14%;top:14px" />
+  <img class="deco" src="/image/art/heart.webp" alt="" width="200" height="200" style="width:38px;left:2%;top:46%" />
+  <img class="deco slow" src="/image/art/butterfly.webp" alt="" width="200" height="200" style="width:60px;right:2%;top:52%" />
   <div class="container">
     <h2 class="section-title">エミエルが選ばれる6つの理由</h2>
     <p class="section-lead">お子さま一人ひとりに合わせた支援で、安心して通える環境を整えています。</p>
@@ -218,6 +223,7 @@ const jsonLd = {
         </li>
       ))}
     </ol>
+    <img class="parade" src="/image/art/parade.webp" width="1280" height="288" loading="lazy" decoding="async" alt="" />
   </div>
 </section>
 <Wave bg="var(--paper)" fill="var(--bg-pink)" v={1} />
@@ -458,7 +464,15 @@ const jsonLd = {
   /* ---- 6つの理由 ---- */
   .features-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
   .feat { border-top: 12px solid var(--c); text-align: center; }
-  .feat img { width: 112px; height: 112px; margin: 0 auto 6px; }
+  .feat img { width: 112px; height: 112px; margin: 0 auto 6px; animation: wiggle 4s ease-in-out infinite; transform-origin: 50% 85%; }
+  .feat:nth-child(2) img { animation-delay: -.7s; } .feat:nth-child(3) img { animation-delay: -1.4s; }
+  .feat:nth-child(4) img { animation-delay: -2.1s; } .feat:nth-child(5) img { animation-delay: -2.8s; } .feat:nth-child(6) img { animation-delay: -3.5s; }
+  .feat { transition: transform .25s; }
+  .feat:hover { transform: translateY(-4px) rotate(-.6deg); }
+  .feat:hover img { animation: boing .6s ease-out; }
+  @keyframes wiggle { 0%, 100% { transform: rotate(0) translateY(0); } 20% { transform: rotate(-5deg) translateY(-4px); } 40% { transform: rotate(4deg) translateY(0); } 55% { transform: rotate(0); } }
+  @keyframes boing { 0% { transform: scale(1); } 30% { transform: scale(1.15, .88); } 55% { transform: scale(.94, 1.1) translateY(-8px); } 80% { transform: scale(1.03, .98); } 100% { transform: scale(1); } }
+  .parade { width: min(100%, 1000px); margin: 30px auto 0; animation: drift 10s ease-in-out infinite; }
   .feat h3 { font-size: 20px; margin-bottom: 10px; }
   .feat-num { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border: 3px solid var(--ink); border-radius: 50% 46% 52% 48%; background: var(--c); font-size: 18px; vertical-align: 2px; }
   .feat-sub { display: block; font-family: var(--body); font-size: 15px; font-weight: 700; }

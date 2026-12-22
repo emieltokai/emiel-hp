@@ -16,6 +16,7 @@ const JOBS = [
   { n: 'about', q: 'scene=about', w: 900, h: 560, cut: 1, out: 720 },
   ...[0, 1, 2, 3].map(k => ({ n: `grow${k}`, q: `scene=grow&k=${k}`, w: 300, h: 420, cut: 1, out: 240 })),
   { n: 'catch', q: 'scene=catch', w: 360, h: 460, cut: 1, out: 300 },
+  { n: 'parade', q: 'scene=parade', w: 1600, h: 360, cut: 1, out: 1280, qual: 70 },
   ...['clock', 'bus', 'speech', 'onigiri', 'home', 'calendar', 'notes', 'star', 'ball', 'moon', 'cookie', 'book', 'sun', 'cloud', 'balloons', 'butterfly', 'child', 'heart'].map(icon),
 ];
 const want = process.argv.slice(2);
