@@ -1,0 +1,10 @@
+---
+// 色の帯のつなぎ目（波）。fill は次の帯の色、bg は今の帯の色
+interface Props { fill: string; bg: string; v?: number }
+const { fill, bg, v = 0 } = Astro.props;
+const d = [
+  'M0,26 C180,4 360,44 540,24 C720,4 900,42 1080,22 C1260,4 1350,30 1440,20 L1440,46 L0,46 Z',
+  'M0,18 C240,44 420,4 660,24 C900,44 1080,6 1300,26 C1360,32 1400,28 1440,24 L1440,46 L0,46 Z',
+][v % 2];
+---
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" style={`background:${bg}`}><path d={d} fill={fill} /></svg>

@@ -1,0 +1,30 @@
+---
+// いちばん下：丘の絵と、施設の名前・住所・電話（どのページでも同じ書き方にする）
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const b = home ? '' : '/';
+---
+<footer class="site-footer">
+  <img class="footer-hill" src="/image/art/hill.webp" alt="" width="1600" height="400" loading="lazy" decoding="async" />
+  <div class="footer-body">
+    <div class="container">
+      <p class="footer-name">児童発達支援 エミエル</p>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href={`${b}#about`}>施設について</a>
+        <a href={`${b}#features`}>選ばれる理由</a>
+        <a href={`${b}#schedule`}>1日の流れ</a>
+        <a href={`${b}#availability`}>空き状況</a>
+        <a href={`${b}#access`}>アクセス</a>
+        <a href="/blog">ブログ</a>
+        <a href="/hyoka">評価表</a>
+        <a href={`${b}#contact`}>お問い合わせ</a>
+      </nav>
+      <address class="footer-nap">
+        〒476-0002 愛知県東海市名和町山畑3番地1<br />
+        電話 <a href="tel:0526276333">052-627-6333</a>　FAX 052-627-6335<br />
+        月〜土 9:00〜17:00（日曜・祝日休み）
+      </address>
+      <p class="footer-copy">© 2024 合同会社ネクストグロース　児童発達支援 エミエル</p>
+    </div>
+  </div>
+</footer>

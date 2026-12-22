@@ -1,0 +1,40 @@
+---
+// 上の旗・ロゴ・メニュー（トップ・ブログ・評価表で同じもの）
+import LineIcon from './LineIcon.astro';
+interface Props { home?: boolean; current?: string }
+const { home = false, current = '' } = Astro.props;
+const b = home ? '' : '/';
+const items = [
+  [`${b}#about`, '施設について'], [`${b}#features`, '選ばれる理由'], [`${b}#schedule`, '1日の流れ'], [`${b}#flow`, 'ご利用の流れ'],
+  [`${b}#availability`, '空き状況'], [`${b}#faq`, 'よくある質問'], [`${b}#access`, 'アクセス'], ['/blog', 'ブログ'], ['/hyoka', '評価表'],
+];
+---
+<div class="bunting" aria-hidden="true"></div>
+<header class="site-nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/image/art/logo.webp" alt="" width="68" height="68" />
+      <span>児童発達支援 エミエル<small>愛知県東海市・0〜6歳</small></span>
+    </a>
+    <nav aria-label="メインメニュー">
+      <ul class="nav-menu">
+        {items.map(([href, label]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <a href="https://lin.ee/TfyyTxI" target="_blank" rel="noopener" class="btn btn-line btn-sm"><LineIcon />LINEで相談</a>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      {items.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+    <a href="https://lin.ee/TfyyTxI" target="_blank" rel="noopener" class="btn btn-line"><LineIcon />LINEで相談する</a>
+  </div>
+</header>
+<script>
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  const set = (open: boolean) => { menu?.classList.toggle('open', open); btn?.setAttribute('aria-expanded', String(open)); btn?.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn?.addEventListener('click', () => set(!menu?.classList.contains('open')));
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+</script>
