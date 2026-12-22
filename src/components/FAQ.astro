@@ -6,7 +6,7 @@ const faqs = [
   },
   {
     q: "利用料金はいくらですか？",
-    a: "児童発達支援は国の制度により原則1割負担です。世帯所得に応じて月額上限があり、住民税非課税世帯は0円、一般的な世帯は月額4,600円、所得の高い世帯は月額37,200円が上限です。また、3歳〜5歳のお子さまは幼児教育・保育の無償化により利用料は無料です。ご利用には市町村発行の受給者証が必要です。",
+    a: "原則1割負担で、世帯の所得に応じて月額の上限（0円・4,600円・37,200円）があります。満3歳になって初めての4月1日から小学校入学までの3年間は、利用者負担が無料です。食費などの実費は無償化の対象外です。ご利用には市町村発行の受給者証が必要です。",
   },
   {
     q: "受給者証を持っていなくても相談できますか？",
@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "昼食はどうなりますか？",
-    a: "お弁当の持参・施設での提供のどちらも可能です。",
+    a: "施設の昼食（実費）か、お弁当の持参をお選びいただけます。おやつ代は無料です。",
   },
   {
     q: "親も一緒に参加しますか？",
@@ -61,59 +61,31 @@ const faqJsonLd = {
 };
 ---
 
-<section class="faq" id="faq">
-  <h2>よくあるご質問</h2>
-  <div class="faq-list">
-    {
-      faqs.map((f) => (
-        <details>
-          <summary>{f.q}</summary>
-          <p>{f.a}</p>
-        </details>
-      ))
-    }
+<section class="faq band" id="faq">
+  <div class="container">
+    <h2 class="section-title">よくあるご質問</h2>
+    <div class="faq-list">
+      {
+        faqs.map((f) => (
+          <details>
+            <summary><span class="q" aria-hidden="true">Q</span>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
   </div>
 </section>
 
 <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
 
 <style>
-  .faq {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 64px 20px;
-  }
-  .faq h2 {
-    text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 32px;
-  }
-  .faq-list details {
-    background: #fff;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    padding: 16px 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  }
-  .faq-list summary {
-    font-weight: bold;
-    cursor: pointer;
-    list-style: none;
-    position: relative;
-    padding-right: 28px;
-  }
-  .faq-list summary::after {
-    content: "＋";
-    position: absolute;
-    right: 0;
-    color: #f08080;
-  }
-  .faq-list details[open] summary::after {
-    content: "－";
-  }
-  .faq-list p {
-    margin: 12px 0 0;
-    line-height: 1.8;
-    color: #555;
-  }
+  .faq-list { max-width: 820px; margin: 0 auto; }
+  .faq-list details { background: var(--paper); border: 3px solid var(--ink); border-radius: var(--wobble); margin-bottom: 14px; padding: 14px 20px; }
+  .faq-list summary { font-weight: 700; cursor: pointer; list-style: none; position: relative; padding-right: 36px; display: flex; gap: 12px; align-items: baseline; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list .q { flex-shrink: 0; font-family: var(--head); font-size: 20px; color: var(--ink); background: var(--yellow); border: 2px solid var(--ink); border-radius: 50% 46% 52% 48%; width: 34px; height: 34px; display: inline-grid; place-items: center; line-height: 1; }
+  .faq-list summary::after { content: "＋"; position: absolute; right: 0; top: 0; font-size: 22px; color: var(--ink); }
+  .faq-list details[open] summary::after { content: "－"; }
+  .faq-list p { margin: 12px 0 2px 46px; }
 </style>
