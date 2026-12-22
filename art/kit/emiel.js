@@ -253,3 +253,21 @@ export function heart(C, x, y, s = 1, col = P.pink, seed = 1710) {
 export function child(C, x, y, s = 1) {   // アイコン用：にこにこの子ども（胸から上）
   person(C, { seed: 5, x, y: y - 40 * s, s: s * .95, ex: 'joy', shirt: P.orange, stripe: P.yellow, hands: [[-80, 120], [80, 120]], bodyH: 100 });
 }
+
+// ---- 育つ花（0 たね・1 芽・2 つぼみ・3 にこにこの花）。(x, y) は土の上のまん中 ----
+export function grow(C, x, y, k = 0, s = 1) {
+  const T = at(x, y, s), sd = 1900 + k * 40;
+  part(C, T(smooth([[-120, 10], [-90, -24], [0, -34], [90, -24], [120, 10], [100, 40], [-100, 40]], 5)), F('#a8734a', sd, { p: .85 }), O(sd + 1, { col: '#6b4128' }));
+  if (k === 0) { part(C, T(ellipse(0, -44, 22, 16, 20, 0, Math.PI * 2, -.3)), F('#c98a4b', sd + 2, { p: .95 }), O(sd + 3)); line(C.l, T(curve([[-8, -48], [2, -44], [10, -50]])), O(sd + 4, { w: 4 })); return; }
+  const h = [0, 90, 170, 230][k];
+  line(C.l, T(curve([[0, -30], [6, -30 - h * .5], [0, -30 - h]])), { col: '#3f8a40', w: 12, p: .95, seed: sd + 5 });
+  const leaf = (lx, ly, d, sz) => part(C, T(smooth([[lx, ly], [lx + d * 40 * sz, ly - 30 * sz], [lx + d * 80 * sz, ly - 6 * sz], [lx + d * 40 * sz, ly + 16 * sz]], 4)), F(LEAF, sd + 10 + d + ly, { p: .9 }), O(sd + 12 + d + ly, { w: 6 }));
+  leaf(2, -30 - h * .45, -1, k === 1 ? .9 : 1.1); leaf(4, -30 - h * .6, 1, k === 1 ? .9 : 1.1);
+  if (k === 2) part(C, T(smooth([[0, -30 - h - 6], [-24, -30 - h - 40], [0, -30 - h - 80], [24, -30 - h - 40]], 4)), F(P.pink, sd + 20, { p: .9 }), O(sd + 21));
+  if (k === 3) {
+    const cy = -30 - h - 50;
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; part(C, T(ellipse(Math.cos(a) * 62, cy + Math.sin(a) * 62, 34, 34, 20)), F(i % 2 ? P.pink : P.red, sd + 22 + i, { p: .9 }), O(sd + 30 + i, { w: 6 })); }
+    part(C, T(ellipse(0, cy, 52, 52, 32)), F(P.yellow, sd + 38, { p: .95 }), O(sd + 39));
+    face(C, x, y + (cy + 6) * s, 36 * s, sd + 40);
+  }
+}
