@@ -121,6 +121,12 @@ const jsonLd = {
 <!-- ========== トップ ========== -->
 <section id="hero" class="hero">
   <img class="deco slow" src="/image/art/balloons.webp" alt="" width="200" height="200" style="width:84px;left:1.5%;bottom:6px" />
+  <img class="deco drift" src="/image/art/cloud.webp" alt="" width="200" height="200" style="width:96px;left:24%;top:-6px" />
+  <img class="deco" src="/image/art/star.webp" alt="" width="200" height="200" style="width:44px;left:3%;top:10px" />
+  <img class="deco slow" src="/image/art/heart.webp" alt="" width="200" height="200" style="width:40px;left:40%;top:22px" />
+  <img class="deco" src="/image/art/notes.webp" alt="" width="200" height="200" style="width:58px;left:37%;bottom:14px" />
+  <img class="deco slow" src="/image/art/butterfly.webp" alt="" width="200" height="200" style="width:60px;right:2%;top:6px" />
+  <img class="deco" src="/image/art/star.webp" alt="" width="200" height="200" style="width:34px;right:4%;bottom:20px" />
   <div class="hero-inner container">
     <div class="hero-text">
       <h1>
@@ -154,15 +160,19 @@ const jsonLd = {
         <p class="about-lead">エミエルは、愛知県東海市名和町にある、0〜6歳の未就学のお子さまのための児童発達支援施設です。言語聴覚士が在籍し、個別療育と集団療育の両方で、ことばや生活、お友達との関わりを支えます。</p>
         <p>保護者の方との連携を大切にし、ご家庭と施設が一体となってお子さまの成長を支えます。見学・体験は随時受け付けております。お気軽にご連絡ください。</p>
         <table class="about-table">
-          <tr><th scope="row">対象</th><td>0〜6歳（未就学のお子さま）</td></tr>
-          <tr><th scope="row">時間</th><td>月〜土 9:00〜17:00（日曜・祝日休み）</td></tr>
-          <tr><th scope="row">エリア</th><td>東海市・知多市・大府市・名古屋市南区・緑区</td></tr>
-          <tr><th scope="row">送迎</th><td>あり（ご自宅・保育園・幼稚園）</td></tr>
+          <tr><th scope="row"><img src="/image/art/child.webp" width="200" height="200" alt="" loading="lazy" />対象</th><td>0〜6歳（未就学のお子さま）</td></tr>
+          <tr><th scope="row"><img src="/image/art/clock.webp" width="200" height="200" alt="" loading="lazy" />時間</th><td>月〜土 9:00〜17:00（日曜・祝日休み）</td></tr>
+          <tr><th scope="row"><img src="/image/art/home.webp" width="200" height="200" alt="" loading="lazy" />エリア</th><td>東海市・知多市・大府市・名古屋市南区・緑区</td></tr>
+          <tr><th scope="row"><img src="/image/art/bus.webp" width="200" height="200" alt="" loading="lazy" />送迎</th><td>あり（ご自宅・保育園・幼稚園）</td></tr>
         </table>
+        <img class="about-art" src="/image/art/about.webp" width="720" height="448" loading="lazy" decoding="async" alt="クレヨンで描いた絵。先生と男の子が、にこにこしながらいっしょに絵本を読んでいます。" />
       </div>
       <div class="about-photos">
-        <img src="/image/art/gaikan.webp" width="355" height="266" loading="lazy" decoding="async" alt="エミエルの建物の外観" />
-        <img src="/image/art/asobiba.webp" width="355" height="266" loading="lazy" decoding="async" alt="エミエルの室内の遊び場" />
+        <img class="sticker" src="/image/art/heart.webp" width="200" height="200" alt="" loading="lazy" style="left:-18px;top:-18px" />
+        <img class="sticker" src="/image/art/star.webp" width="200" height="200" alt="" loading="lazy" style="right:-14px;top:46%" />
+        <img class="sticker" src="/image/art/butterfly.webp" width="200" height="200" alt="" loading="lazy" style="left:-16px;bottom:-14px" />
+        <img class="photo" src="/image/art/gaikan.webp" width="355" height="266" loading="lazy" decoding="async" alt="エミエルの建物の外観" />
+        <img class="photo" src="/image/art/asobiba.webp" width="355" height="266" loading="lazy" decoding="async" alt="エミエルの室内の遊び場" />
       </div>
     </div>
   </div>
@@ -364,7 +374,7 @@ const jsonLd = {
 
 <style>
   /* ---- トップ ---- */
-  .hero { padding: 34px 0 40px; overflow: hidden; }
+  .hero { padding: 64px 0 62px; overflow: hidden; }
   .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 34px; align-items: center; max-width: 1240px; }
   .hero h1 { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
   .hero-kicker { font-size: clamp(16px, 1.6vw, 20px); background: var(--bg-yellow); align-self: flex-start; padding: 2px 14px; border-radius: var(--wobble-s); }
@@ -390,12 +400,16 @@ const jsonLd = {
   .about-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin-top: 8px; }
   .about-table th { width: 6em; text-align: left; vertical-align: top; font-family: var(--head); font-weight: 400; padding: 8px 12px; background: var(--paper); border: 3px solid var(--ink); border-right: 0; border-radius: 16px 0 0 18px; white-space: nowrap; }
   .about-table td { padding: 8px 14px; background: var(--paper); border: 3px solid var(--ink); border-radius: 0 18px 16px 0; }
-  .about-photos { display: grid; gap: 18px; }
-  .about-photos img { width: 100%; border: 4px solid var(--ink); border-radius: var(--wobble); background: var(--paper); }
-  .about-photos img:nth-child(1) { transform: rotate(-1.5deg); }
-  .about-photos img:nth-child(2) { transform: rotate(1.5deg); }
+  .about-table th img { display: inline-block; width: 30px; height: 30px; margin: -4px 6px -6px -4px; }
+  .about-table th { width: 7.2em; }
+  .about-art { width: min(100%, 520px); margin: 18px auto 0; }
+  .about-photos { display: grid; gap: 26px; position: relative; padding: 8px; }
+  .about-photos .sticker { position: absolute; width: 58px; height: 58px; z-index: 2; animation: sway 6s ease-in-out infinite; }
+  .about-photos .photo { width: 100%; border: 4px solid var(--ink); border-radius: var(--wobble); background: var(--paper); }
+  .about-photos .photo:nth-of-type(4) { transform: rotate(-1.5deg); }
+  .about-photos .photo:nth-of-type(5) { transform: rotate(1.5deg); }
   @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } .about-photos { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 480px) { .about-table th { width: 4.6em; padding: 8px 8px; } .about-table td { padding: 8px 10px; } }
+  @media (max-width: 480px) { .about-table th { width: 6.2em; padding: 8px 6px; } .about-table td { padding: 8px 10px; } }
 
   /* ---- 早期支援 ---- */
   .early { max-width: 820px; position: relative; z-index: 1; }

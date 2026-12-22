@@ -13,7 +13,8 @@ const JOBS = [
   { n: 'bunting', q: 'scene=bunting', w: 1600, h: 150, cut: 1, out: 1600 },
   { n: 'train', q: 'scene=train', w: 1700, h: 400, cut: 1, out: 1400 },
   { n: 'hill', q: 'scene=hill', w: 1600, h: 400, cut: 1, out: 1600 },
-  ...['clock', 'bus', 'speech', 'onigiri', 'home', 'calendar', 'notes', 'star', 'ball', 'moon', 'cookie', 'book', 'sun', 'cloud', 'balloons', 'butterfly'].map(icon),
+  { n: 'about', q: 'scene=about', w: 900, h: 560, cut: 1, out: 720 },
+  ...['clock', 'bus', 'speech', 'onigiri', 'home', 'calendar', 'notes', 'star', 'ball', 'moon', 'cookie', 'book', 'sun', 'cloud', 'balloons', 'butterfly', 'child', 'heart'].map(icon),
 ];
 const want = process.argv.slice(2);
 for (const j of JOBS.filter(j => !want.length || want.includes(j.n))) {

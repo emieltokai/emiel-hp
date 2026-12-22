@@ -20,6 +20,8 @@ const DRAW = {
   cloud: (C, x, y, s) => E.cloud(C, x, y + 30 * s, s * 1.3, 80),
   balloons: (C, x, y, s) => E.balloons(C, x, y + 10 * s, s),
   butterfly: (C, x, y, s) => E.butterfly(C, x, y + 10 * s, s),
+  child: (C, x, y, s) => E.child(C, x, y, s * .9),
+  heart: (C, x, y, s) => E.heart(C, x, y, s),
 };
 export function frame(comp) {
   const W = E.CAM.x * 2, H = E.CAM.y * 2, G = group();

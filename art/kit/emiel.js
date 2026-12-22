@@ -241,3 +241,15 @@ export function coach(C, x, y, s = 1, col = P.yellow, seed = 970) {   // (x, y) 
   for (const k of [-1, 1]) part(C, T(dense(rect(k * 56 - 38, -170, 76, 60), 3)), F(WIN, seed + 4 + k, { p: 1 }), O(seed + 6 + k, { w: 6 }));
   for (const k of [-70, 70]) { part(C, T(ellipse(k, -30, 30, 30, 24)), F(P.ink, seed + 10 + k, { p: .9 }), O(seed + 11 + k)); part(C, T(ellipse(k, -30, 11, 11, 14)), F(WHITE, seed + 12 + k, { p: 1 }), O(seed + 13 + k, { w: 4 })); }
 }
+
+// ---- にぎやかし（鳥・ハート・子どもの顔） ----
+export function bird(C, x, y, s = 1, seed = 1700) {
+  line(C.l, at(x, y, s)(curve([[-40, 0], [-20, -22], [0, 0], [20, -22], [40, 0]])), O(seed, { w: 7 }));
+}
+export function heart(C, x, y, s = 1, col = P.pink, seed = 1710) {
+  const pts = []; for (let k = 0; k <= 40; k++) { const t = k / 40 * Math.PI * 2; pts.push([16 * Math.sin(t) ** 3 * 6, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 6]); }
+  part(C, at(x, y, s)(pts), F(col, seed, { p: .9 }), O(seed + 1, { col: P.red }));
+}
+export function child(C, x, y, s = 1) {   // アイコン用：にこにこの子ども（胸から上）
+  person(C, { seed: 5, x, y: y - 40 * s, s: s * .95, ex: 'joy', shirt: P.orange, stripe: P.yellow, hands: [[-80, 120], [80, 120]], bodyH: 100 });
+}
