@@ -321,9 +321,23 @@ const jsonLd = {
     <h2 class="section-title">インスタグラム</h2>
     <p class="section-lead">日々の活動の様子をお届けしています。</p>
     <div class="insta-outer">
-      <script src="https://elfsightcdn.com/platform.js" async></script>
       <div class="elfsight-app-b91dcb33-2bc9-47ad-b196-91161bd9038f" data-elfsight-app-lazy></div>
     </div>
+    <script is:inline>
+      // Instagram の部品は、近くまでスクロールしたときに初めて読みこむ（表示を速くするため）
+      (function () {
+        var box = document.querySelector('.insta-outer');
+        if (!box) return;
+        var load = function () {
+          if (window.__elfsight) return; window.__elfsight = 1;
+          var s = document.createElement('script'); s.src = 'https://elfsightcdn.com/platform.js'; s.async = true;
+          document.body.appendChild(s);
+        };
+        if (!('IntersectionObserver' in window)) return load();
+        var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '800px 0px' });
+        io.observe(box);
+      })();
+    </script>
     <p class="center"><a class="btn btn-tel btn-sm" href="https://www.instagram.com/emiel_tokai/" target="_blank" rel="noopener">Instagramを見る</a></p>
   </div>
 </section>
